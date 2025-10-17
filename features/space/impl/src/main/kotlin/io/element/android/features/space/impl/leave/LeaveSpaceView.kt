@@ -176,11 +176,11 @@ private fun LeaveSpaceHeader(
         )
         if (state.showQuickAction) {
             if (state.areAllSelected) {
-                QuickActionButton(CommonStrings.common_deselect_all) {
+                QuickActionButton(CommonStrings.action_deselect_all) {
                     state.eventSink(LeaveSpaceEvents.DeselectAllRooms)
                 }
             } else {
-                QuickActionButton(resId = CommonStrings.common_select_all) {
+                QuickActionButton(resId = CommonStrings.action_select_all) {
                     state.eventSink(LeaveSpaceEvents.SelectAllRooms)
                 }
             }
@@ -276,13 +276,7 @@ private fun SpaceItem(
             Text(
                 modifier = Modifier
                     .padding(end = 16.dp),
-                text = room.name ?: stringResource(
-                    if (room.isSpace) {
-                        CommonStrings.common_no_space_name
-                    } else {
-                        CommonStrings.common_no_room_name
-                    },
-                ),
+                text = room.displayName,
                 color = ElementTheme.colors.textPrimary,
                 style = ElementTheme.typography.fontBodyLgMedium,
                 maxLines = 1,

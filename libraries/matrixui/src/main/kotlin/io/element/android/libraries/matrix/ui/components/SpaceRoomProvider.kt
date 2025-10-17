@@ -18,23 +18,31 @@ class SpaceRoomProvider : PreviewParameterProvider<SpaceRoom> {
     override val values: Sequence<SpaceRoom> = sequenceOf(
         aSpaceRoom(
             roomType = RoomType.Room,
-            name = "Room name with topic",
+            displayName = "Room name with topic",
             topic = "Room topic that is quite long and might be truncated"
         ),
         aSpaceRoom(
             roomType = RoomType.Room,
-            name = "Room name no topic",
+            displayName = "Room name no topic",
             state = CurrentUserMembership.LEFT,
         ),
         aSpaceRoom(
+            displayName = "Alice",
             roomType = RoomType.Room,
-            name = "Room name with topic",
+            isDirect = true,
+            heroes = listOf(aMatrixUser(displayName = "Alice")),
+            state = CurrentUserMembership.JOINED,
+            numJoinedMembers = 2,
+        ),
+        aSpaceRoom(
+            roomType = RoomType.Room,
+            displayName = "Room name with topic",
             topic = "Room topic that is quite long and might be truncated",
             state = CurrentUserMembership.INVITED,
         ),
         aSpaceRoom(
             roomType = RoomType.Room,
-            name = "Room name no topic",
+            displayName = "Room name no topic",
             state = CurrentUserMembership.INVITED,
         ),
         aSpaceRoom(
@@ -52,7 +60,6 @@ class SpaceRoomProvider : PreviewParameterProvider<SpaceRoom> {
             state = CurrentUserMembership.LEFT,
         ),
         aSpaceRoom(
-            name = null,
             numJoinedMembers = 5,
             childrenCount = 10,
             worldReadable = true,
@@ -61,13 +68,11 @@ class SpaceRoomProvider : PreviewParameterProvider<SpaceRoom> {
             state = CurrentUserMembership.INVITED,
         ),
         aSpaceRoom(
-            name = null,
-            numJoinedMembers = 5,
-            childrenCount = 10,
-            worldReadable = true,
-            avatarUrl = "anUrl",
-            roomId = RoomId("!spaceId3:example.com"),
-            state = CurrentUserMembership.INVITED,
+            displayName = "Alice",
+            roomType = RoomType.Space,
+            heroes = listOf(aMatrixUser(displayName = "Alice")),
+            state = CurrentUserMembership.JOINED,
+            numJoinedMembers = 2,
         ),
     )
 }
