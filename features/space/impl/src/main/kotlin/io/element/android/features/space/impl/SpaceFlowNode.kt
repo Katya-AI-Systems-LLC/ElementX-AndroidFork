@@ -120,7 +120,7 @@ class SpaceFlowNode(
                         backstack.pop()
                     }
 
-                    override fun navigateToSpaceInfo() {
+                    override fun navigateToEditDetails() {
                         // TODO
                     }
 
